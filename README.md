@@ -1,5 +1,7 @@
 # ATS Resume Studio
 
+> **Aplicação online:** [https://mvneves-dev.github.io/ats-resume-studio/](https://mvneves-dev.github.io/ats-resume-studio/)
+
 Editor local de currículos com preview A4, exportação por impressão e análise determinística de aderência a vagas.
 
 ![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white) ![Lucide](https://img.shields.io/badge/Lucide_React-icons-F56565) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
