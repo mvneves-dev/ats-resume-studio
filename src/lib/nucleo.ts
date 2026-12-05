@@ -1,0 +1,8 @@
+import { curriculoExemplo,vagaExemplo } from './exemplos';
+import { ApiConfig,Curriculo,Workspace } from './tipos';
+export const STORAGE_KEY='app:ats-resume-studio:workspace';
+const envApi:ApiConfig={apiKey:import.meta.env.VITE_OPENAI_API_KEY||'',baseUrl:import.meta.env.VITE_OPENAI_BASE_URL||'https://api.openai.com',model:import.meta.env.VITE_OPENAI_MODEL||'gpt-4o-mini'};
+export function criarWorkspace():Workspace{return{curriculos:[structuredClone(curriculoExemplo)],curriculoAtivoId:curriculoExemplo.id,vaga:vagaExemplo,api:envApi};}
+export function carregarWorkspace():Workspace{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return criarWorkspace();const value=JSON.parse(raw) as Workspace;if(!value.curriculos?.length)return criarWorkspace();return{...criarWorkspace(),...value,api:{...envApi,...value.api,apiKey:value.api?.apiKey||envApi.apiKey,baseUrl:value.api?.baseUrl||envApi.baseUrl,model:value.api?.model||envApi.model}}}catch{return criarWorkspace()}}
+export function salvarWorkspace(workspace:Workspace):void{localStorage.setItem(STORAGE_KEY,JSON.stringify(workspace));}
+export function duplicarCurriculo(curriculo:Curriculo):Curriculo{return structuredClone({...curriculo,id:crypto.randomUUID(),tituloDocumento:`${curriculo.tituloDocumento} — cópia`,atualizadoEm:new Date().toISOString(),experiencias:curriculo.experiencias.map(x=>({...x,id:crypto.randomUUID()})),formacoes:curriculo.formacoes.map(x=>({...x,id:crypto.randomUUID()})),projetos:curriculo.projetos.map(x=>({...x,id:crypto.randomUUID()})),gruposHabilidades:curriculo.gruposHabilidades.map(x=>({...x,id:crypto.randomUUID()})),idiomas:curriculo.idiomas.map(x=>({...x,id:crypto.randomUUID()}))});}

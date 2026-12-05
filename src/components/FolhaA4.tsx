@@ -1,0 +1,15 @@
+import { forwardRef } from 'react';
+import { Curriculo,SectionKey } from '../lib/tipos';
+const labels:Record<SectionKey,string>={resumo:'Perfil',experiencias:'Experiência',formacoes:'Formação',projetos:'Projetos',habilidades:'Competências',idiomas:'Idiomas'};
+export const FolhaA4=forwardRef<HTMLElement,{curriculo:Curriculo}>(({curriculo},ref)=>{const c=curriculo;const contact=[c.dadosPessoais.cidade,c.dadosPessoais.email,c.dadosPessoais.telefone,c.dadosPessoais.linkedin,c.dadosPessoais.github,c.dadosPessoais.portfolio].filter(Boolean);return <article ref={ref} className={`resume-page template-${c.configVisual.template} font-${c.configVisual.tamanhoFonte} margin-${c.configVisual.margem}`}>
+ <header className="resume-header"><div className="resume-header-main"><h1>{c.dadosPessoais.nome||'Seu nome'}</h1><p className="resume-role">{c.dadosPessoais.cargo||'Cargo desejado'}</p></div><div className="resume-contact">{contact.map((x,i)=><span key={`${x}-${i}`}>{x}</span>)}</div></header>
+ <div className="resume-content">{c.configVisual.ordem.filter(s=>c.visibilidadeSecoes[s]).map(section=>{if(section==='resumo'&&!c.resumo.trim())return null;if(section==='experiencias'&&!c.experiencias.length)return null;if(section==='formacoes'&&!c.formacoes.length)return null;if(section==='projetos'&&!c.projetos.length)return null;if(section==='habilidades'&&!c.gruposHabilidades.length)return null;if(section==='idiomas'&&!c.idiomas.length)return null;return <section className={`resume-section section-${section}`} key={section}><h2>{labels[section]}</h2>
+  {section==='resumo'&&<p className="resume-summary">{c.resumo}</p>}
+  {section==='experiencias'&&c.experiencias.map(e=><div className="resume-item" key={e.id}><div className="resume-item-head"><div><h3>{e.cargo||'Cargo'}</h3><p>{e.empresa}{e.local?` · ${e.local}`:''}</p></div><time>{e.inicio?formatDate(e.inicio):''}{e.inicio?' — ':''}{e.atual?'Atual':e.fim?formatDate(e.fim):''}</time></div><ul>{e.conquistas.filter(Boolean).map((x,i)=><li key={i}>{x}</li>)}</ul></div>)}
+  {section==='formacoes'&&c.formacoes.map(e=><div className="resume-item" key={e.id}><div className="resume-item-head"><div><h3>{e.curso}</h3><p>{e.instituicao}{e.detalhes?` · ${e.detalhes}`:''}</p></div><time>{e.periodo}</time></div></div>)}
+  {section==='projetos'&&c.projetos.map(e=><div className="resume-item" key={e.id}><div className="resume-item-head"><div><h3>{e.nome}</h3><p>{e.stack}</p></div><time>{e.link}</time></div><p className="resume-summary">{e.descricao}</p></div>)}
+  {section==='habilidades'&&<div className="resume-skills">{c.gruposHabilidades.map(g=><p key={g.id}><strong>{g.categoria}:</strong> {g.itens.join(' · ')}</p>)}</div>}
+  {section==='idiomas'&&<p className="resume-summary">{c.idiomas.map(x=>`${x.idioma} — ${x.nivel}`).join('  ·  ')}</p>}
+ </section>})}</div>
+ </article>});
+function formatDate(s:string){const [year,month]=s.split('-');if(!month)return s;return new Intl.DateTimeFormat('pt-BR',{month:'short',year:'numeric'}).format(new Date(Number(year),Number(month)-1,1)).replace('.','');}
